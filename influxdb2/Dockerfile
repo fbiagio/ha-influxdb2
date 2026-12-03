@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base/amd64:9.2.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base/amd64:9.6.0
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -9,19 +9,12 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG BUILD_ARCH=amd64
 
 RUN \
-    apt-get update \
-    && apt-get install -y --no-install-recommends \
-    nginx-core=1.26.3-3* \
-    libproc2-0=2:4.0.4-9\
-    \
-    && ARCH="${BUILD_ARCH}" \
+    ARCH="${BUILD_ARCH}" \
     && if [ "${BUILD_ARCH}" = "aarch64" ]; then ARCH="arm64"; fi \
-    && if [ "${BUILD_ARCH}" = "armhf" ]; then ARCH="arm64"; fi \
     \
-    && INFLUXDB="2.8.0" \
-    && INFLUXCLI="2.7.5" \
+    && INFLUXDB="2.10.1" \
+    && INFLUXCLI="2.9.1" \
     && curl -J -L -o /tmp/influxdb2.deb \
-    #"https://dl.influxdata.com/influxdb/releases/v${INFLUXDB}/influxdb2_${INFLUXDB}-1_${ARCH}.deb" \
     "https://repos.influxdata.com/ubuntu/packages/influxdb2_${INFLUXDB}-1_${ARCH}.deb" \
     \
     && curl -J -L -o /tmp/influxdb-cli.deb \
@@ -31,12 +24,10 @@ RUN \
     \
     && rm -fr \
     /tmp/* \
-    /etc/nginx \
     /var/{cache,log}/* \
     /var/lib/apt/lists/* \
     \
-    && mkdir -p /data/influxdb2/engine \
-    && mkdir -p /var/log/nginx
+    && mkdir -p /data/influxdb2/engine
 
 # Copy root filesystem
 COPY rootfs /
@@ -45,9 +36,6 @@ COPY rootfs /
 RUN chmod 755 /etc/s6-overlay/s6-rc.d/init-influxdb2/run
 RUN chmod 755 /etc/s6-overlay/s6-rc.d/influxdb2-server/run
 RUN chmod 755 /etc/s6-overlay/s6-rc.d/influxdb2-server/finish
-RUN chmod 755 /etc/cont-init.d/nginx.sh
-RUN chmod 755 /etc/s6-overlay/s6-rc.d/nginx/run
-RUN chmod 755 /etc/s6-overlay/s6-rc.d/nginx/finish
 
 # Build arguments
 ARG BUILD_ARCH

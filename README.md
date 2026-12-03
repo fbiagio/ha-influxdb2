@@ -1,17 +1,12 @@
 # Home Assistant Add-ons: InfluxDB2
 
-![HA Ingress Support][influxdb2-ingressSupport]
 ![Local Build][influxdb2-local-build]
 ![GitHub Release][influxdb2-releases-shield]
 ![Project Stage][influxdb2-project-stage-shield]
 [![License][influxdb2-license-shield]](LICENSE.md)
 
 ![Supports amd64 Architecture][influxdb2-amd64-shield]
-![Supports arm64 Architecture][influxdb2-arm64-shield]
 ![Supports aarch64 Architecture][influxdb2-aarch64-shield]
-![Supports armhf Architecture][influxdb2-armhf-shield]
-![Supports armv7 Architecture][influxdb2-armv7-shield]
-![Supports i386 Architecture][influxdb2-i386-shield]
 ![Project Maintenance][influxdb2-maintenance-shield]
 [![GitHub Activity][influxdb2-commits-shield]][commits]
 
@@ -28,6 +23,8 @@ often used in combination with Grafana to visualize the data.
 
 This add-on is built on the InfluxDB v2.x build. \
 If you're after the InfluxDB V1.x build - check out this other add-on [Here][Influxdbv1]
+
+The InfluxDB web UI is served directly on port `8086` (no Home Assistant Ingress).
 
 [WorkInProgress:Read the full add-on documentation][docs]
 
@@ -55,23 +52,33 @@ You could also [open an issue here][issue] on GitHub.
 
 Just click this link and follow the instructions to add the repository
 
-<a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fdattel%2Fhomeassistant-influxdb2"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" target="_blank"></img></a>
+<a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Ffbiagio%2Fha-influxdb2"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" target="_blank"></img></a>
+
+## Releases
+
+See the [changelog][changelog] for the list of changes, and the
+[GitHub Releases page][releases] for published versions.
 
 ## Contributing
 
 This is an active open-source project. Please use the code or contribute to it.
 
+## Credits & Acknowledgements
+
+This project is a fork of [Dattel's Home Assistant InfluxDB2 add-on][dattel-repo],
+restarted from release v0.0.1.
+
+A big thank you to [Daniel Tammer (Dattel)][dattel] for creating and maintaining
+the original add-on, and to all contributors of the upstream project.
+
 ## Authors & contributors
 
-This repository is maintained by [Daniel][dattel] \
-But the original idea behind the InfluxDB2 Addon setup is by [Jay Antoney][jantoney]. \
+This fork is maintained by [fbiagio][fbiagio]. \
+The original idea behind the InfluxDB2 Addon setup is by [Jay Antoney][jantoney]. \
 However we are both using the InfluxDB v1.x add-on from [Franck Nijhof][frenck] for some inspiration.
 
 For a full list of all authors and contributors,
 check [the contributor's page][contributors].
-
-The main-work and idea for [nginx-custombasepath] came from [alv000h] and [memetb]. A big thank you to both!!! \
-[@smoki3](https://github.com/Dattel/homeassistant-influxdb2/issues/5) was the final guy, who was "forcing" me to spend time on making INGRESS finally work :-D
 
 ## License
 
@@ -100,28 +107,24 @@ SOFTWARE.
 [Influxdbv1]: https://github.com/hassio-addons/addon-influxdb
 [dattel]: https://github.com/dattel
 [jantoney]: https://github.com/jantoney
-[alv000h]:https://github.com/alv000h
-[memetb]:https://github.com/memetb
-[nginx-custombasepath]:https://github.com/influxdata/influxdb/issues/15721
 [frenck]: https://github.com/frenck
-[contributors]: https://github.com/Dattel/homeassistant-influxdb2/graphs/contributors
-[docs]: https://github.com/Dattel/homeassistant-influxdb2/blob/main/influxdb2/DOCS.md
-[issue]: https://github.com/Dattel/homeassistant-influxdb2/issues
+[dattel-repo]: https://github.com/Dattel/homeassistant-influxdb2
+[fbiagio]: https://github.com/fbiagio
+[contributors]: https://github.com/fbiagio/ha-influxdb2/graphs/contributors
+[docs]: https://github.com/fbiagio/ha-influxdb2/blob/main/influxdb2/DOCS.md
+[changelog]: https://github.com/fbiagio/ha-influxdb2/blob/main/influxdb2/CHANGELOG.md
+[releases]: https://github.com/fbiagio/ha-influxdb2/releases
+[issue]: https://github.com/fbiagio/ha-influxdb2/issues
 [githubDiscussions-general]: https://github.com/hassio-addons/addon-influxdb/discussions
-[githubDiscussions]: https://github.com/Dattel/homeassistant-influxdb2/discussions
+[githubDiscussions]: https://github.com/fbiagio/ha-influxdb2/discussions
 [discord-ha]: https://discord.com/invite/home-assistant
 [forum]: https://community.home-assistant.io/
 [influxdb2-local-build]: https://img.shields.io/badge/Home%20Assistant%20--%20local%20build-YES-orange.svg
-[influxdb2-ingressSupport]: https://img.shields.io/badge/Home%20Assistant%20--%20ingress%20support-experimental-yellow
 [influxdb2-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
-[influxdb2-arm64-shield]: https://img.shields.io/badge/arm64-yes-green.svg
-[influxdb2-aarch64-shield]: https://img.shields.io/badge/aarch64-untested-orange.svg
-[influxdb2-armhf-shield]: https://img.shields.io/badge/armhf-untested-orange.svg
-[influxdb2-armv7-shield]: https://img.shields.io/badge/armv7-untested-orange.svg
-[influxdb2-i386-shield]: https://img.shields.io/badge/i386-no-red.svg
-[influxdb2-releases-shield]: https://img.shields.io/github/v/release/Dattel/homeassistant-influxdb2.svg
-[influxdb2-commits-shield]: https://img.shields.io/github/commit-activity/y/Dattel/homeassistant-influxdb2.svg
+[influxdb2-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
+[influxdb2-releases-shield]: https://img.shields.io/github/v/release/fbiagio/ha-influxdb2.svg
+[influxdb2-commits-shield]: https://img.shields.io/github/commit-activity/y/fbiagio/ha-influxdb2.svg
 [influxdb2-maintenance-shield]: https://img.shields.io/maintenance/yes/2024.svg
 [influxdb2-project-stage-shield]: https://img.shields.io/badge/project%20stage-Early%20stage-yellow.svg
-[influxdb2-license-shield]: https://img.shields.io/github/license/Jays-Home-Assistant-Add-ons/j-addon-influxdb2.svg
-[commits]: https://github.com/Dattel/homeassistant-influxdb2/commits/main
+[influxdb2-license-shield]: https://img.shields.io/github/license/fbiagio/ha-influxdb2.svg
+[commits]: https://github.com/fbiagio/ha-influxdb2/commits/main

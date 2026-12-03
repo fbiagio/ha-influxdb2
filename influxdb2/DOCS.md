@@ -12,7 +12,7 @@ For InfluxDB v1.x build channel, remove this add-on and install https://github.c
 
 Just click this link and follow the instructions to add the repository
 
-<a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fdattel%2Fhomeassistant-influxdb2"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" target="_blank"></img></a>
+<a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Ffbiagio%2Fha-influxdb2"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" target="_blank"></img></a>
 
 ## First Run
 
@@ -91,7 +91,7 @@ influxdb:
 
 - log_level : setting up a general loglevel for the plugin
 - influxd_log_level : you can set up your separate loglevel for the influxd service. thats because the service supports less options as log_level and they are named different
-- InfluxDB server: defines the PORT on which the InfluxDB is accessable beside the INGRESS Implementation without HomeAssistant
+- InfluxDB server: the port on which the InfluxDB API and web UI are exposed (default `8086`)
 
 ## Integration into Homeassistant
 
@@ -99,7 +99,7 @@ The plugin is started and updated as homeassistant addon.
 
 ## Known issues and limitations
 
-The current INGRESS Implementation is on an early stage. If you find any bugs, lets me know.
+The web UI is served directly by InfluxDB on port `8086`; this add-on does not use Home Assistant Ingress.
 
 ## Changelog & Releases
 
@@ -112,7 +112,7 @@ I'm trying to support the plugin as long as it's possible. These plugin is only 
 If there is any official plugin available in the future, these plugin here will eventually become stale.
 
 In case you found a bug or have a feature request, please open an issue here:
-https://github.com/Dattel/homeassistant-influxdb2/issues
+https://github.com/fbiagio/ha-influxdb2/issues
 
 Please keep in mind, that i'm not responsible for any bugs related to the influx database itself because i just use the latest precompliled binaries provided by the author.
 

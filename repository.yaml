@@ -1,5 +1,5 @@
 {
-  "name": "Dattels repository for InfluxDB2 Homeassistant Addons",
-  "url": "https://github.com/Dattel/homeassistant-influxdb2",
-  "maintainer": "Dattel"
+  "name": "fbiagio's repository for InfluxDB2 Home Assistant Addons",
+  "url": "https://github.com/fbiagio/ha-influxdb2",
+  "maintainer": "fbiagio"
 }
