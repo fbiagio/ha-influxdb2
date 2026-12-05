@@ -1,16 +1,16 @@
-# Home Assistant Add-ons: InfluxDB2
+# Home Assistant Add-on: InfluxDB2
 
 ![Local Build][influxdb2-local-build]
 ![GitHub Release][influxdb2-releases-shield]
 ![Project Stage][influxdb2-project-stage-shield]
-[![License][influxdb2-license-shield]](LICENSE.md)
+[![License][influxdb2-license-shield]](LICENSE)
 
 ![Supports amd64 Architecture][influxdb2-amd64-shield]
 ![Supports aarch64 Architecture][influxdb2-aarch64-shield]
 ![Project Maintenance][influxdb2-maintenance-shield]
 [![GitHub Activity][influxdb2-commits-shield]][commits]
 
-Homeassistant Addon for InfluxDB2
+Home Assistant add-on for InfluxDB2
 
 Scalable datastore for metrics, events, and real-time analytics.
 
@@ -21,19 +21,19 @@ It's useful for recording metrics, sensor data, events,
 and performing analytics. It exposes an HTTP API for client interaction and is
 often used in combination with Grafana to visualize the data.
 
-This add-on is built on the InfluxDB v2.x build. \
-If you're after the InfluxDB V1.x build - check out this other add-on [Here][Influxdbv1]
+This add-on runs InfluxDB v2.x. \
+If you are looking for the InfluxDB v1.x build, check out this other add-on [here][Influxdbv1].
 
 The InfluxDB web UI is served directly on port `8086` (no Home Assistant Ingress).
 
-[WorkInProgress:Read the full add-on documentation][docs]
+[Read the full add-on documentation][docs]
 
 ## FAQ
 
-- Why make another add-on and why not just upgrade the current [InfluxDB v1.x Community Add-on][Influxdbv1]?
-  - The upgrade path from V1.x to V2.x requires access to the command line and isn't a very user friendly process. So I decided to create a new add-on and start from there.
-- Are kapacitor and chronograf both still avaliable in this build?
-  - No, neither are included as InfluxDB2 now includes a UI and most features from these other packages.
+- Why create another add-on instead of upgrading the current [InfluxDB v1.x Community Add-on][Influxdbv1]?
+  - The upgrade path from v1.x to v2.x requires access to the command line and is not a very user-friendly process. The upstream add-on was therefore created from scratch.
+- Are Kapacitor and Chronograf still available in this build?
+  - No, neither is included, as InfluxDB 2.x now includes a UI and most of the features provided by these other packages.
 
 ## Support
 
@@ -61,7 +61,7 @@ See the [changelog][changelog] for the list of changes, and the
 
 ## Contributing
 
-This is an active open-source project. Please use the code or contribute to it.
+This is an active open-source project. Feel free to use the code or contribute to it.
 
 ## Credits & Acknowledgements
 
@@ -74,35 +74,18 @@ the original add-on, and to all contributors of the upstream project.
 ## Authors & contributors
 
 This fork is maintained by [fbiagio][fbiagio]. \
-The original idea behind the InfluxDB2 Addon setup is by [Jay Antoney][jantoney]. \
-However we are both using the InfluxDB v1.x add-on from [Franck Nijhof][frenck] for some inspiration.
+The original idea behind the InfluxDB2 add-on setup is by [Jay Antoney][jantoney]. \
+The original setup was inspired by the InfluxDB v1.x add-on from [Franck Nijhof][frenck].
 
 For a full list of all authors and contributors,
 check [the contributor's page][contributors].
 
 ## License
 
-MIT License
+This project is licensed under the Apache License 2.0.
+See [LICENSE](LICENSE) for the full text.
 
-Copyright (c) 2024 Daniel Tammer
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Copyright (c) 2024 Daniel Tammer (original project).
 
 [Influxdbv1]: https://github.com/hassio-addons/addon-influxdb
 [dattel]: https://github.com/dattel
@@ -124,7 +107,7 @@ SOFTWARE.
 [influxdb2-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [influxdb2-releases-shield]: https://img.shields.io/github/v/release/fbiagio/ha-influxdb2.svg
 [influxdb2-commits-shield]: https://img.shields.io/github/commit-activity/y/fbiagio/ha-influxdb2.svg
-[influxdb2-maintenance-shield]: https://img.shields.io/maintenance/yes/2024.svg
+[influxdb2-maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
 [influxdb2-project-stage-shield]: https://img.shields.io/badge/project%20stage-Early%20stage-yellow.svg
 [influxdb2-license-shield]: https://img.shields.io/github/license/fbiagio/ha-influxdb2.svg
 [commits]: https://github.com/fbiagio/ha-influxdb2/commits/main
